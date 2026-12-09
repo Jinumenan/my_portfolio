@@ -1,14 +1,16 @@
-import mobiledev from "../../assets/mobiledev.jpeg";
+import mobiledev from "../../assets/mobileapp.png";
 import freshLeaf from "../../assets/fresh leaf.jpg";
 import myfinace2 from "../../assets/myfinace2.jpeg";
+import research from "../../assets/research.png";
 
 
 
 export const projectsData =[
 {
     id: 1,
+    image: mobiledev,
     title: 'Mobile Development',
-    category: 'Web (Academic Projects)',
+    category: 'Web Development',
     github :'https://github.com/Jinumenan/EY-Learning-Experience.git'
 },
 
@@ -16,7 +18,7 @@ export const projectsData =[
     id: 2,
     image: myfinace2,
     title: 'MYFINACEMATE',
-    category: 'Web (Academic Projects)',
+    category: 'Web Development',
     github :'https://github.com/Jinumenan/MyFinanceMate.git'
     
 },
@@ -24,7 +26,7 @@ export const projectsData =[
     id: 3,
     image: freshLeaf,
     title: 'Fresh Leaf',
-    category: 'Web (Academic Projects)',
+    category: 'Web Development',
     github :'https://github.com/HarikaraPrashath/Fresh-Leaf-Web-.git'
 },
 
@@ -35,6 +37,16 @@ export const projectsData =[
     category: 'Data Analysis',
     github :'https://github.com/Jinumenan/data-science-job-market-eda.git'
 },
+
+{
+    id: 5,
+    image:research,
+    title: 'Voiuce UP - A Smart Civic Issue Reporting Platform for Reliable Urban Complaint Management',
+    category: 'Web Development',
+    github :'https://lnkd.in/gpYgN4p4'
+},
+
+
 
 
 ];
@@ -47,7 +59,7 @@ export const projectsNav = [
         name: 'Data Analysis',
     },
     {
-        name: 'Web (Academic Projects)',
+        name: 'Web Development',
     },
 
 ]

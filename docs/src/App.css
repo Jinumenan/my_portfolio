@@ -4,35 +4,69 @@
 /* VARIABLES CSS */
 
 :root{
-   --header-height: 3rem;
+   --header-height: 3.5rem;
 
    /* Colors */
    /* color mode HSL(hue, saturation, lightness) */
 
+  /* COLORS */
+
    --hue: 0;
    --sat: 0%;
-   --title-color: hsl(var(--hue), var(--sat), 20%);
-   --title-color-dark: hsl(var(--hue), var(--sat), 0%);
-   --text-color: hsl(var(--hue), var(--sat), 46%);
-   --body-color: hsl(var(--hue), var(--sat), 98%);
-   --container-color: #fff;
 
-   /* font and typogtaphy */
+   --title-color: hsl(var(--hue), var(--sat), 15%);
+   --title-color-dark: hsl(var(--hue), var(--sat), 7%);
+   --text-color: hsl(var(--hue), var(--sat), 33%);
+   --container-color: hsl(var(--hue), var(--sat), 100%);
+   --home-description-color: hsl(var(--hue), var(--sat), 33%);
+   --muted-color: hsl(var(--hue), var(--sat), 52%);
+
+   /* Cream colors */
+   --cream-hue: 40;
+   --cream-sat: 43%;
+
+   --body-color: hsl(var(--cream-hue), var(--cream-sat), 97%);
+   --light-cream: hsl(var(--cream-hue), var(--cream-sat), 95%);
+
+   /* Sage green */
+   --sage-hue: 105;
+   --sage-sat: 15%;
+
+   --sage-color: hsl(var(--sage-hue), var(--sage-sat), 87%);
+
+   /* Orange accent */
+   --accent-hue: 22;
+   --accent-sat: 85%;
+
+   --accent-color: hsl(var(--accent-hue), var(--accent-sat), 57%);
+   --accent-hover: hsl(var(--accent-hue), var(--accent-sat), 51%);
+
+   /* Border */
+   --border-hue: 40;
+   --border-sat: 12%;
+
+   --border-color: hsl(var(--border-hue), var(--border-sat), 85%);
+
+   /* Font and typography */
   --body-font: "Poppins", sans-serif;
 
   /* .5rem = 8px | 1 rem = 16px */
   --big-font-size: 3.5rem;
-  --h1-font-size: 2.25rem;
-  --h2-font-size: 1.25rem;
-  --normal-font-size: 1rem;
+
+  --h1-font-size: 2.5rem;
+  --h2-font-size: 1.75rem;
+  --h3-font-size: 1.15rem;
+
+  --normal-font-size: 0.95rem;
   --small-font-size: 0.85rem;
-  --smaller-font-size: 0.813rem;
+  --smaller-font-size: 0.75rem;
   --tiny-font-size: 0.625rem;
 
   /* font weight */
   --font-normal: 400;
   --font-medium: 500;
   --font-semi-bold: 600;
+  --font-bold: 700;
 
   /* margenes Bottom */
 
@@ -50,6 +84,12 @@
   --z-tooltip: 10;
   --z-fixed: 100;
   --z-modal: 1000;
+
+  /* Button styles */
+  --primary-color: hsl(var(--hue), var(--sat), 15%);
+  --button-padding-y: 0.9rem;
+  --button-padding-x: 1.8rem;
+  --button-radius: 0.75rem;
 }
 
 /* responsive typography */
@@ -57,12 +97,14 @@
 @media screen and (max-width: 992px){
   :root{
     --big-font-size:2.75rem;
-    --h1-font-size:1.5rem;
-    --h2-font-size:1.25rem;
-    --h3-font-size: 1rem;
-    --normal-font-size: 0.938rem;
-    --small-font-size: 0.813rem;
-    --smaller-font-size: 0.75rem;
+
+    --h1-font-size:2rem;
+    --h2-font-size:1.5rem;
+    --h3-font-size: 1.05rem;
+
+    --normal-font-size: 0.9rem;
+    --small-font-size: 0.8rem;
+    --smaller-font-size: 0.7rem;
   }
 }
 
@@ -139,9 +181,9 @@ img{
 
 /* LAYOUT */
 .container{
-  max-width: 968px;
-  margin-left: auto;
-  margin-right: auto;
+  max-width: 1300px;
+  width: 90%;
+  margin:0 auto;
 }
 
 .grid{
@@ -151,16 +193,24 @@ img{
 
 /* BUTTONS */
 .button{
-  display: inline-block;
-  background-color: var(--title-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--primary-color);
   color: var(--container-color);
-  padding: 1.25rem 2rem;
-  border-radius: 1rem;
+
+  padding: var(--button-padding-y) var(--button-padding-x);
+  border-radius: var(--button-radius);
+
   font-weight: var(--font-medium);
+  font-size: 0.9rem;
+
+  transition: all 0.3s ease;
 }
 
 .button:hover{
-  background-color: var(--title-color-dark);
+  background-color: var(--accent-color);
 }
 
 .button__icon{
@@ -178,33 +228,34 @@ img{
 
   @media screen and (max-width: 992px){
     /* above the css is display width a kuddi kuraikkum pothu */
-    .container{
-      margin-left: var(--mb-1-5);
-      margin-right: var(--mb-1-5);
+    .container {
+        margin-left: var(--mb-1-5);
+        margin-right: var(--mb-1-5);
     }
 
-    .button{
-      padding: 1rem 1.75rem;
+    .button {
+        padding: 0.75rem 1.1rem;
     }
 
-    .button__icon{
-      width: 22px;
-      height: 22px;
+    .button__icon {
+        width: 22px;
+        height: 22px;
     }
 
   }
 
   /* for medium devices */
   @media screen and (max-width: 768px){
-    body{
-      margin: 0 0 var(--header-height) 0; 
-    }
-    .section{
-      padding: 2rem 0 4rem;
+    body {
+        margin: 0 0 var(--header-height) 0;
     }
 
-    .section__subtitle{
-      margin-bottom: var(--mb-3);
+    .section {
+        padding: 2rem 0 4rem;
+    }
+
+    .section__subtitle {
+        margin-bottom: var(--mb-3);
     }
   }
   @media screen and (max-width: 576px){
@@ -213,13 +264,13 @@ img{
 
   /* for small devices */
   @media screen and (max-width: 350px){
-    :root{
-      --big-font-size:2.25rem;
+    :root {
+        --big-font-size: 2.25rem;
     }
-    
-    .container{
-      margin-left: var(--mb-1 );
-      margin-right: var(--mb-1);
+
+    .container {
+        margin-left: var(--mb-1);
+        margin-right: var(--mb-1);
     }
 
   }

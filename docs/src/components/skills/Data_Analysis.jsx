@@ -1,75 +1,74 @@
-import React from 'react'
 
+import React, { useState } from 'react';
 
-const Frontend = () => {
+const Data_Analysis = () => {
+
+  const skills = [
+    { name: 'Python', level: 'Intermediate' },
+    { name: 'R Programming', level: 'Intermediate' },
+    { name: 'SQL', level: 'Intermediate' },
+    { name: 'Power BI', level: 'Advanced' },
+    { name: 'Excel', level: 'Intermediate' },
+    { name: 'Git', level: 'Intermediate' }
+  ];
+
+  const visibleSkills = 4;
+  const remainingSkills = skills.length - visibleSkills;
+
+  const [isAtTop, setIsAtTop] = useState(true);
+
+  const handleScroll = (event) => {
+    setIsAtTop(event.currentTarget.scrollTop <= 2);
+  };
+
   return (
-    <>
-        <div className="skills__content">
-            <h3 className="skills__title">Data Analysis</h3>
-            <div className="skills__box">
-                <div className="flex flex-col">
-                        <div className="skills__group">
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
+    <div className="skills__content">
 
-                                <div>
-                                    <h3 className="skills__name">Python </h3>
-                                    <h5 className="sub_skills__name">"Pandas, Matplotlib, Seaborn, Folium"</h5>
-                                    <span className="skills__level">Intermediate</span>
-                                </div>
-                            </div>
+      <h3 className="skills__title">
+        Data Analysis
+      </h3>
 
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
+      <div
+        className="skills__box"
+        onScroll={handleScroll}
+      >
 
-                                <div>
-                                    <h3 className="skills__name">R programming</h3>
-                                    <span className="skills__level">Intermediate</span>
-                                </div>
-                            </div>
+        <div className="skills__group">
 
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
+          {skills.map((skill, index) => (
+            <div className="skills__data" key={index}>
 
-                                <div>
-                                    <h3 className="skills__name">SQL</h3>
-                                    <span className="skills__level">Intermediate</span>
-                                </div>
-                            </div>
+              <i className="bx bx-badge-check"></i>
 
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
+              <div>
+                <h3 className="skills__name">
+                  {skill.name}
+                </h3>
 
-                                <div>
-                                    <h3 className="skills__name">Power BI</h3>
-                                    <span className="skills__level">Advanced</span>
-                                </div>
-                            </div>
+                <span className="skills__level">
+                  {skill.level}
+                </span>
+              </div>
 
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
-
-                                <div>
-                                    <h3 className="skills__name">Excel</h3>
-                                    <span className="skills__level">Intermediate</span>
-                                </div>
-                            </div>
-
-                            <div className="skills__data">
-                                <i className="bx bx-badge-check"></i>
-
-                                <div>
-                                    <h3 className="skills__name">Git</h3>
-                                    <span className="skills__level">Intermediate</span>
-                                </div>
-                            </div>
-                        </div>
-
-                </div>
             </div>
-        </div>
-    </>
-  )
-}
+          ))}
 
-export default Frontend
+        </div>
+
+      </div>
+
+      {remainingSkills > 0 && (
+        <div
+          className={`skills__more ${
+            isAtTop ? '' : 'skills__more--hidden'
+          }`}
+        >
+          + {remainingSkills} more skills
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default Data_Analysis;

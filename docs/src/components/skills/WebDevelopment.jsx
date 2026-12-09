@@ -1,62 +1,77 @@
-import React from 'react'
 
-const Backend = () => {
+import React, { useState } from 'react';
+
+const WebDevelopment = () => {
+
+  const skills = [
+    { name: 'UI/UX Design', level: 'Intermediate' },
+    { name: 'HTML', level: 'Intermediate' },
+    { name: 'CSS', level: 'Intermediate' },
+    { name: 'JavaScript', level: 'Basic' },
+    { name: 'MERN', level: 'Intermediate' },
+    { name: 'MongoDB', level: 'Intermediate' },
+    { name: 'Figma', level: '' }
+  ];
+
+  const visibleSkills = 4;
+  const remainingSkills = skills.length - visibleSkills;
+
+  const [isAtTop, setIsAtTop] = useState(true);
+
+  const handleScroll = (event) => {
+    setIsAtTop(event.currentTarget.scrollTop <= 2);
+  };
+
   return (
-    <>
-        <div className="skills__content">
-            <h3 className="skills__title">Web Developer</h3>
-            
-            <div className="skills__box">
-                <div className="skills__group">
-                    <div className="skills__data">
-                        <i className="bx bx-badge-check"></i>
+    <div className="skills__content">
 
-                        <div>
-                            <h3 className="skills__name">HTML</h3>
-                            <span className="skills__level">Intermediate</span>
-                        </div>
-                    </div>
+      <h3 className="skills__title">
+        Web Development
+      </h3>
 
-                    <div className="skills__data">
-                        <i className="bx bx-badge-check"></i>
+      <div
+        className="skills__box"
+        onScroll={handleScroll}
+      >
 
-                        <div>
-                            <h3 className="skills__name">CSS</h3>
-                            <span className="skills__level">Intermediate</span>
-                        </div>
-                    </div>
+        <div className="skills__group">
 
-                    <div className="skills__data">
-                        <i className="bx bx-badge-check"></i>
+          {skills.map((skill, index) => (
+            <div className="skills__data" key={index}>
 
-                        <div>
-                            <h3 className="skills__name">JavaScript</h3>
-                            <span className="skills__level">Basic</span>
-                        </div>
-                    </div>
+              <i className="bx bx-badge-check"></i>
 
-                    <div className="skills__data">
-                        <i className="bx bx-badge-check"></i>
+              <div>
+                <h3 className="skills__name">
+                  {skill.name}
+                </h3>
 
-                        <div>
-                            <h3 className="skills__name">MERN</h3>
-                            <span className="skills__level">Intermediate</span>
-                        </div>
-                    </div>
+                {skill.level && (
+                  <span className="skills__level">
+                    {skill.level}
+                  </span>
+                )}
+              </div>
 
-                    <div className="skills__data">
-                        <i className="bx bx-badge-check"></i>
-
-                        <div>
-                            <h3 className="skills__name">MongoDB</h3>
-                            <span className="skills__level">Intermediate</span>
-                        </div>
-                    </div>
-                </div>
             </div>
-        </div>
-    </>
-  )
-}
+          ))}
 
-export default Backend
+        </div>
+
+      </div>
+
+      {remainingSkills > 0 && (
+        <div
+          className={`skills__more ${
+            isAtTop ? '' : 'skills__more--hidden'
+          }`}
+        >
+          + {remainingSkills} more skills
+        </div>
+      )}
+
+    </div>
+  );
+};
+
+export default WebDevelopment;

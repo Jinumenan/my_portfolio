@@ -1,27 +1,31 @@
 import React from 'react';
 import "./home.css";
-import Social from './Social';
 import Data from './Data';
-import ScrollDown from './ScrollDown';
-
 
 const Home = () => {
   return (
-    <>
-        <section className="home section home__bg" id="home">
+    <section className="home section" id="home">
+      <div className="home__container container">
 
-            <div className="home__container container">
-                <div className="home__content grid">
-                    <div className="home__img"></div>
-                    <Data/>
-                    
-                </div>
+        <div className="home__content">
 
-                {/* <ScrollDown/> */}
+          {/* LEFT CONTENT */}
+          <Data />
+
+          {/* RIGHT PROFILE IMAGE */}
+          <div className="home__image-wrapper">
+            <div className="home__shape"></div>
+            <div className="home__img"></div>
+            <div className="home__decoration">
+              <span className="decoration__third"></span>
             </div>
-        </section>
-    </>
-  )
-}
+          </div>
 
-export default Home
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+export default Home;

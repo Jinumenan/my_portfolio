@@ -1,24 +1,35 @@
-import React from 'react'
-import "./skills.css"
-import Data_Analysis from './Data_Analysis'
-import WebDevelopment from './WebDevelopment'
-
+import React from 'react';
+import "./skills.css";
+import Data_Analysis from './Data_Analysis';
+import WebDevelopment from './WebDevelopment';
 
 const Skills = () => {
   return (
-    <>
-        <section className="skills section" id="skills">
-            <h2 className="section__title">Skills</h2>
-            <span className="section__subtitle">My Technical Level</span>
+    <section className="skills section" id="skills">
 
-            <div className="skills__container container grid">
-                <Data_Analysis/>
+      <div className="skills__container container">
 
-                <WebDevelopment/>
-            </div>
-        </section>
-    </>
-  )
-}
+        {/* LEFT SIDE: SECTION HEADING */}
+        <div className="skills__heading">
+          <h2 className="section__title">
+            Technical Skills
+          </h2>
 
-export default Skills
+          <span className="section__subtitle">
+            My Technical Level
+          </span>
+        </div>
+
+        {/* MIDDLE: DATA ANALYSIS */}
+        <Data_Analysis />
+
+        {/* RIGHT SIDE: WEB DEVELOPMENT */}
+        <WebDevelopment />
+
+      </div>
+
+    </section>
+  );
+};
+
+export default Skills;

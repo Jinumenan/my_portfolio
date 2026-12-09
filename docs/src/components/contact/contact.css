@@ -19,14 +19,14 @@
 }
 
 .contact__card-icon{
-    font-size: 2  rem;
+    font-size: 2rem;
     color: var(--title-color);
     margin-bottom: var(--mb-0-25);
 }
 
 .contact__card-title,
 .contact__card-data{
-    font-size: var(-small-font-size);
+    font-size: var(--small-font-size);
 }
 
 .contact__card-title{
@@ -99,12 +99,19 @@
     z-index: 10;
 }
 
-.contact_form-area{
+.contact__form-area{
     height: 11rem;
 }
 
 .contact__form-area textarea{
     resize: none;
+}
+
+.contact__form-message {
+    margin-top: 1rem;
+    font-size: var(--small-font-size);
+    color: var(--title-color);
+    text-align: center;
 }
 
 

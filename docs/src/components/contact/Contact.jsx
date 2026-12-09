@@ -1,18 +1,38 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import "./contact.css"
 
 const Contact = () => {
     const form = useRef();
+    const [status, setStatus] = useState("");
 
     const sendEmail = (e) => {
-      e.preventDefault();
-  
-      emailjs
-        .sendForm('service_4jpasbm', 'template_5hw0cce', form.current, {
-          publicKey: 'JAFsgUC3n4gMV7bCQ',
+    e.preventDefault();
+    setStatus("Sending message...");
+
+    emailjs
+        .sendForm(
+            'service_738b0tj',
+            'template_mbs2f3u',
+            form.current,
+            {
+                publicKey: 'ZSamPHA3gsIzc00yy',
+            }
+        )
+        .then(() => {
+            setStatus("Message sent successfully!");
+            form.current.reset();
+
+            setTimeout(() => {
+            setStatus("");
+            }, 4000);
         })
-        e.target.reset()
+        .catch((error) => {
+            console.error("EmailJS error:", error);
+            console.error("Error details:", error.text || error.message);
+
+            setStatus("Failed to send message. Please try again.");
+        });
     };
 
   return (
@@ -23,7 +43,7 @@ const Contact = () => {
 
             <div className="contact__container container grid">
                 <div className="contact__content">
-                    <h3 className="contact__title">Tals To Me</h3>
+                    <h3 className="contact__title">Talk To Me</h3>
 
                     <div className="contact__info">
                         <div className="contact__card">
@@ -32,7 +52,7 @@ const Contact = () => {
                             <h3 className="contact__card-title">Email</h3>
                             <span className="contact__card-data">Jinumenasarma@gmail.com</span>
 
-                            <a href="jinumenasarma@gmail.com" className="contact__button">Write Me <i className="bx bx-right-arrow-alt 
+                            <a href="mailto:Jinumenasarma@gmail.com" className="contact__button">Send an Email <i className="bx bx-right-arrow-alt 
                             contact__button-icon"></i></a>
                         </div>
 
@@ -42,7 +62,7 @@ const Contact = () => {
                             <h3 className="contact__card-title">Whatsapp</h3>
                             <span className="contact__card-data">+94 76 2661 826</span>
 
-                            <a href="https://web.whatsapp.com/" className="contact__button">Write Me <i className="bx bx-right-arrow-alt 
+                            <a href="https://wa.me/94762661826" className="contact__button">Message Me <i className="bx bx-right-arrow-alt 
                             contact__button-icon"></i></a>
                         </div>
 
@@ -52,7 +72,7 @@ const Contact = () => {
                             <h3 className="contact__card-title">Linkedin</h3>
                             <span className="contact__card-data">linkedin.com/in/sarma036</span>
 
-                            <a href="https://www.linkedin.com/in/sarma036/" className="contact__button">Write Me <i className="bx bx-right-arrow-alt 
+                            <a href="https://www.linkedin.com/in/sarma036/" className="contact__button">View Profile <i className="bx bx-right-arrow-alt 
                             contact__button-icon"></i></a>
                         </div>
                     </div>
@@ -68,6 +88,7 @@ const Contact = () => {
                                 name='name' 
                                 className="contact__form-input"
                                 placeholder="Insert Your Name" 
+                                required
                             />
                         </div>
 
@@ -78,24 +99,26 @@ const Contact = () => {
                                 name='email' 
                                 className="contact__form-input"
                                 placeholder="Insert Your Email" 
+                                required
                             />
                         </div>
 
                         <div className="contact__form-div contact__form-area">
                             <label className="contact__form-tag">Note</label>
                             <textarea 
-                                name="project" 
+                                name="message" 
                                 cols="30" 
                                 rows="10" 
                                 className="contact__form-input" 
                                 placeholder="Write your note"
+                                required
                             ></textarea>                             
                         </div>
 
                         <button className="button button--flex">
                             Send Message
-                            {/* <svg
-                                class="button__icon"
+                            <svg
+                                className="button__icon"
                                 xmlns="http://www.w3.org/2000/svg"
                                 width="24"
                                 height="24"
@@ -110,8 +133,15 @@ const Contact = () => {
                                 d="M10.11 14.7052C9.92005 14.7052 9.73005 14.6352 9.58005 14.4852C9.29005 14.1952 9.29005 13.7152 9.58005 13.4252L13.16 9.83518C13.45 9.54518 13.93 9.54518 14.22 9.83518C14.51 10.1252 14.51 10.6052 14.22 10.8952L10.64 14.4852C10.5 14.6352 10.3 14.7052 10.11 14.7052Z"
                                 fill="var(--container-color)"
                             ></path>
-                            </svg> */}
+                            </svg>
+
                         </button>
+                        {status && (
+                            <p className="contact__form-message">
+                                {status}
+                            </p>
+                        )}
+
                     </form>
                 </div>
             </div>
