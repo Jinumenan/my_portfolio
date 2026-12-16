@@ -1,4 +1,4 @@
-const education = [
+export const education = [
         
         {
             title: "Methodist Central College, Batticaloa",
@@ -28,7 +28,7 @@ const education = [
         
     ];
 
-    const experience = [
+export const experience = [
         {
             title: "Frontend Developer",
             subtitle: "Syntax9",
