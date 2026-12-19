@@ -1,94 +1,110 @@
-import React, { useEffect, useState } from 'react'
-import { projectsData, projectsNav } from './Data'
-import { WorksItems } from './WorksItems'
-
+import React, { useState, useEffect, useRef } from 'react';
+import { projectsData, projectsNav } from './Data';
+import { WorksItems } from './WorksItems';
 
 export const Works = () => {
-    const [item,setItem] = useState({name: "all"});
-    const [projects, setProjects] = useState([]);
-    const [active, setActive] = useState(0);
 
-    const [showAll, setShowAll] = useState(false);
-    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [active, setActive] = useState('all');
+    const [remaining, setRemaining] = useState(0);
 
-    useEffect(() =>{
-        if (item.name === "all") {
-            setProjects(projectsData);
-        }
+    const scrollRef = useRef(null);
 
-        else{
-            const newProjects = projectsData.filter((project) => {
-                return project.category.trim().toLowerCase() === item.name.trim().toLowerCase();
-            }); 
-            setProjects(newProjects);
-        }
-    },[item]);
+    const filteredProjects = active === 'all'
+        ? projectsData
+        : projectsData.filter(
+            (project) =>
+                project.category.trim().toLowerCase() === active.toLowerCase()
+        );
 
-    const handleClick = (e, index) => {
-        setItem ({name: e.target.textContent.toLowerCase()});
-        setActive(index);
-    }
+    // Calculate projects that have not yet been fully viewed
+    const updateRemaining = () => {
 
-    const visibleProjects = showAll ? projects : projects.slice(0, 4);
+        const container = scrollRef.current;
 
-  return (
-    <>
-        <div className="work__filters">
-            {projectsNav.map((item, index) =>{
-                return (
-                    <span 
-                        onClick={(e) => {
-                        handleClick(e, index);
-                        }} 
-                        className={`${active === index ? 'active-work' : ""} work__item`} 
-                        key={index}
-                        >
-                        {item.name}
-                    </span>
-                )
-            })}
-        </div>
+        if (!container) return;
 
-        <div className="work__container container grid">
-            {visibleProjects.map((item) =>{
-                return <WorksItems item ={item} key = {item.id}/>
-            })}
-        </div>
-        {projects.length > 4 && (
-            <div className="work__more">
-                <button
-                    className="button button--flex"
-                    onClick={() => setIsModalOpen(true)}
-                >
-                    View All Projects
-                    <i className="bx bx-right-arrow-alt"></i>
-                </button>
-            </div>
-        )}
+        const cards = Array.from(
+            container.querySelectorAll('.work__card')
+        );
 
-        {isModalOpen && (
-            <div className="work__modal-overlay" onClick={() => setIsModalOpen(false)}>
-                <div
-                    className="work__modal"
-                    onClick={(e) => e.stopPropagation()}
-                >
+        const containerBottom = container.getBoundingClientRect().bottom;
+
+        const viewedProjects = cards.filter((card) => {
+            return card.getBoundingClientRect().bottom <= containerBottom + 1;
+        }).length;
+
+        setRemaining(Math.max(0, cards.length - viewedProjects));
+    };
+
+    // Reset scroll and update count when the filter changes
+    useEffect(() => {
+
+        const container = scrollRef.current;
+
+        if (!container) return;
+
+        container.scrollTop = 0;
+
+        updateRemaining();
+
+        container.addEventListener('scroll', updateRemaining);
+        window.addEventListener('resize', updateRemaining);
+
+        return () => {
+            container.removeEventListener('scroll', updateRemaining);
+            window.removeEventListener('resize', updateRemaining);
+        };
+
+    }, [active, filteredProjects.length]);
+
+    return (
+        <>
+            {/* FILTER BUTTONS */}
+
+            <div className="work__filters">
+
+                {projectsNav.map((item) => (
                     <button
-                        className="work__modal-close"
-                        onClick={() => setIsModalOpen(false)}
+                        key={item.name}
+                        className={`work__item ${
+                            active === item.name ? 'active-work' : ''
+                        }`}
+                        onClick={() => setActive(item.name)}
                     >
-                        <i className="bx bx-x"></i>
+                        {item.name}
                     </button>
+                ))}
 
-                    <h3 className="work__modal-title">All Projects</h3>
-
-                    <div className="work__modal-container">
-                        {projects.map((item) => (
-                            <WorksItems item={item} key={item.id} />
-                        ))}
-                    </div>
-                </div>
             </div>
-        )}
-    </>
-  )
-}
+
+            {/* SCROLLABLE PROJECT AREA */}
+
+            <div
+                className="work__scroll-container"
+                ref={scrollRef}
+            >
+
+                <div className="work__container">
+
+                    {filteredProjects.map((item) => (
+                        <WorksItems
+                            item={item}
+                            key={item.id}
+                        />
+                    ))}
+
+                </div>
+
+            </div>
+
+            {/* REMAINING PROJECT COUNT */}
+
+            {remaining > 0 && (
+                <div className="work__remaining">
+                    +{remaining} more {remaining === 1 ? 'project' : 'projects'}
+                </div>
+            )}
+
+        </>
+    );
+};
