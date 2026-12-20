@@ -1,51 +1,73 @@
-import React from 'react'
-import "./footer.css"
+
+import React from 'react';
+import './footer.css';
 
 const Footer = () => {
-  return (
-    <>
+    return (
         <footer className="footer">
-            <div className="footer__container container">
-                <h1 className="footer__title">Jinu</h1>
+            <div className="footer__container">
 
-                <ul className="footer__list">
+                {/* LEFT: NAME AND COPYRIGHT */}
+                <div className="footer__brand">
+                    <h3 className="footer__title">
+                        JINUMENASARMA.V
+                    </h3>
+
+                    <span className="footer__copy">
+                        © 2025 Jinu. All rights reserved.
+                    </span>
+                </div>
+
+                {/* CENTER: NAVIGATION */}
+                <ul className="footer__links">
                     <li>
-                        <a href="#about" className="footer__link">About</a>
+                        <a href="#home">Home</a>
+                    </li>
+                    <li>
+                        <a href="#about">About</a>
                     </li>
                     
                     <li>
-                        <a href="#portfolio" className="footer__link">Projects</a>
+                        <a href="#qualification">Qualification</a>
                     </li>
-
-                    <li>
-                        <a href="#testimonials" className="footer__link">Testimonials</a>
-                    </li>
-
                     
                 </ul>
 
+                {/* RIGHT: SOCIAL MEDIA */}
                 <div className="footer__social">
-                    <a href="https://web.facebook.com/" className="footer__social-link" target="_blank">
-                    <i className='bx bxl-facebook'></i>
+
+                    <a
+                        href="https://github.com/Jinumenan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub"
+                    >
+                        <i className="bx bxl-github"></i>
                     </a>
 
-                    <a href="www.instagram.com" className="footer__social-link" target="_blank">
+                    <a
+                        href="https://www.linkedin.com/in/sarma036/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                    >
+                        <i className="bx bxl-linkedin"></i>
+                    </a>
+
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram"
+                    >
                         <i className="bx bxl-instagram"></i>
                     </a>
 
-                    <a href="https://github.com/Jinumenan" className="footer__social-link" target="_blank">
-                        <i className="bx bxl-github"></i>
-                    </a>
-                        <a href="https://www.linkedin.com/in/sarma036/" className="footer__social-link" target="_blank">
-                        <i className="bx bxl-linkedin"></i>
-                    </a>
                 </div>
 
-                <span className="footer__copy">&#169; Crypticalcoder.All rights reserved</span>
             </div>
         </footer>
-    </>
-  )
-}
+    );
+};
 
-export default Footer
+export default Footer;
