@@ -1,23 +1,8 @@
-import React, { useState, useEffect } from 'react'
+
+import React, { useState, useEffect } from 'react';
 import "./header.css";
 
-
-
 export const Header = () => {
-
-    
-
-    // ======== Change Backgoround Header =====
-    window.addEventListener("scroll", function (){
-        const header = document.querySelector(".header");
-
-        //when the scroll is higher than 200 viewport height, add the show-header class to a tag with the header tag.
-        if (this.scrollY >= 80) header.classList.add
-        ("scroll - header");
-        
-        else header.classList.remove("scroll - header")
-        
-    })
 
     // Toggle mobile menu
     const [Toggle, showMenu] = useState(false);
@@ -56,6 +41,7 @@ export const Header = () => {
 
             setActiveNav(currentSection);
         };
+
         window.addEventListener("scroll", handleScroll);
         handleScroll();
 
@@ -71,7 +57,7 @@ export const Header = () => {
         showMenu(false);
     };
 
-        return (
+    return (
         <header className="header">
 
             <nav className="nav container">
@@ -86,65 +72,30 @@ export const Header = () => {
 
                     <ul className="nav__list">
 
-                        <li className="nav__item">
-                            <a
-                                href="#home"
-                                onClick={() => handleNavClick("#home")}
-                                className={activeNav === "#home" ? "nav__link active-link" : "nav__link"}
-                            >
-                                Home
-                            </a>
-                        </li>
+                        {[
+                            ["Home", "#home"],
+                            ["About", "#about"],
+                            ["Skills", "#skills"],
+                            ["Qualification", "#qualification"],
+                            ["Portfolio", "#portfolio"],
+                            ["Contact", "#contact"]
+                        ].map(([name, section]) => (
 
-                        <li className="nav__item">
-                            <a
-                                href="#about"
-                                onClick={() => handleNavClick("#about")}
-                                className={activeNav === "#about" ? "nav__link active-link" : "nav__link"}
-                            >
-                                About
-                            </a>
-                        </li>
+                            <li className="nav__item" key={section}>
+                                <a
+                                    href={section}
+                                    onClick={() => handleNavClick(section)}
+                                    className={
+                                        activeNav === section
+                                            ? "nav__link active-link"
+                                            : "nav__link"
+                                    }
+                                >
+                                    {name}
+                                </a>
+                            </li>
 
-                        <li className="nav__item">
-                            <a
-                                href="#skills"
-                                onClick={() => handleNavClick("#skills")}
-                                className={activeNav === "#skills" ? "nav__link active-link" : "nav__link"}
-                            >
-                                Skills
-                            </a>
-                        </li>
-
-                        <li className="nav__item">
-                            <a
-                                href="#qualification"
-                                onClick={() => handleNavClick("#qualification")}
-                                className={activeNav === "#qualification" ? "nav__link active-link" : "nav__link"}
-                            >
-                                Qualification
-                            </a>
-                        </li>
-
-                        <li className="nav__item">
-                            <a
-                                href="#portfolio"
-                                onClick={() => handleNavClick("#portfolio")}
-                                className={activeNav === "#portfolio" ? "nav__link active-link" : "nav__link"}
-                            >
-                                Portfolio
-                            </a>
-                        </li>
-
-                        <li className="nav__item">
-                            <a
-                                href="#contact"
-                                onClick={() => handleNavClick("#contact")}
-                                className={activeNav === "#contact" ? "nav__link active-link" : "nav__link"}
-                            >
-                                Contact
-                            </a>
-                        </li>
+                        ))}
 
                     </ul>
 
@@ -166,12 +117,11 @@ export const Header = () => {
                     aria-label="Toggle navigation menu"
                     aria-expanded={Toggle}
                 >
-                    <i className={Toggle ? "uil uil-times" : "uil uil-apps"}></i>
+                    <i className={Toggle ? "uil uil-times" : "uil uil-bars"}></i>
                 </button>
 
             </nav>
 
         </header>
     );
-
-}
+};
